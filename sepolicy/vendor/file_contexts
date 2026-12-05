@@ -48,3 +48,5 @@
 /(vendor|system/vendor)/lib64/libOpenCL_real\.so     u:object_r:same_process_hal_file:s0
 /(vendor|system/vendor)/lib64/arm\.graphics-V5-ndk\.so     u:object_r:same_process_hal_file:s0
 /(vendor|system/vendor)/lib64/libarm_(egl_properties|gralloc_properties|mali_config)_sysprop(s)?\.so     u:object_r:same_process_hal_file:s0
+/vendor/bin/hw/vendor\.dolby\.hardware\.dms@2\.0-service    u:object_r:hal_dms_default_exec:s0
+/data/vendor/dolby(/.*)?    u:object_r:dms_vendor_data_file:s0

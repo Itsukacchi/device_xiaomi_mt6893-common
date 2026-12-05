@@ -1,0 +1,27 @@
+cc_binary {
+    name: "uperf",
+    vendor: true,
+    srcs: ["src/uperf.cpp"],
+    shared_libs: [
+        "libbase",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
+
+prebuilt_etc {
+    name: "uperf.json",
+    src: "config/uperf_chopin.json",
+    sub_dir: "uperf",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.uperf.rc",
+    src: "init.uperf.rc",
+    sub_dir: "init",
+    vendor: true,
+}

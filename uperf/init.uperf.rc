@@ -1,0 +1,14 @@
+service uperf /vendor/bin/uperf /vendor/etc/uperf/uperf.json
+class main
+user root
+group root system readproc
+priority -20
+ioprio rt 4
+disabled
+
+on property:sys.boot_completed=1
+chown system system /proc/ppm/policy/hard_userlimit_min_cpu_freq
+chown system system /proc/ppm/policy/hard_userlimit_max_cpu_freq
+chmod 0664 /proc/ppm/policy/hard_userlimit_min_cpu_freq
+chmod 0664 /proc/ppm/policy/hard_userlimit_max_cpu_freq
+start uperf

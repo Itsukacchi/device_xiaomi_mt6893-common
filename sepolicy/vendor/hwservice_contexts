@@ -13,3 +13,4 @@ vendor.xiaomi.hardware.mlipay::IMlipayService                                   
 
 # Mtdservice
 vendor.xiaomi.hardware.mtdservice::IMTService                                        u:object_r:hal_mtdservice_hwservice:s0
+vendor.dolby.hardware.dms::IDms    u:object_r:hal_dms_hwservice:s0

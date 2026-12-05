@@ -1,0 +1,48 @@
+{
+"meta": {
+"name": "Dimensity 1100 (chopin)",
+"author": "Itsukacchi"
+},
+"modules": {
+"cpufreq": {
+  "policy0": {
+    "min_path": "/proc/ppm/policy/hard_userlimit_min_cpu_freq",
+    "max_path": "/proc/ppm/policy/hard_userlimit_max_cpu_freq",
+    "cluster": 0,
+    "freqs": [500000, 774000, 1000000, 1250000, 1500000, 1750000, 2000000]
+  },
+  "policy4": {
+    "min_path": "/proc/ppm/policy/hard_userlimit_min_cpu_freq",
+    "max_path": "/proc/ppm/policy/hard_userlimit_max_cpu_freq",
+    "cluster": 1,
+    "freqs": [700000, 1050000, 1400000, 1750000, 2100000, 2350000, 2600000]
+  }
+},
+"uclamp": {
+  "top_app_min": "/dev/cpuctl/top-app/cpu.uclamp.min",
+  "top_app_max": "/dev/cpuctl/top-app/cpu.uclamp.max"
+}
+},
+"presets": {
+"powersave": {
+  "little_min": 500000, "little_max": 1500000,
+  "big_min": 700000, "big_max": 1750000,
+  "uclamp_min": 0, "uclamp_max": 60
+},
+"balance": {
+  "little_min": 500000, "little_max": 2000000,
+  "big_min": 700000, "big_max": 2350000,
+  "uclamp_min": 10, "uclamp_max": 85
+},
+"performance": {
+  "little_min": 1000000, "little_max": 2000000,
+  "big_min": 1400000, "big_max": 2600000,
+  "uclamp_min": 40, "uclamp_max": 100
+},
+"fast": {
+  "little_min": 1500000, "little_max": 2000000,
+  "big_min": 2100000, "big_max": 2600000,
+  "uclamp_min": 80, "uclamp_max": 100
+}
+}
+}

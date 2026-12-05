@@ -70,7 +70,7 @@ BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 
-TARGET_KERNEL_CLANG_VERSION := r416183b
+TARGET_KERNEL_CLANG_VERSION := r487747c
 TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
 
 # Pin the kernel to the clang it was developed and A16-built with. On the
@@ -78,7 +78,8 @@ TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_
 # build PATH, and that compiler rejects this 4.14 kernel's inline asm (global
 # register variables and "I" constraint values above 65535). An absolute path
 # leaves AOSP on clang-22; only the kernel picks this up.
-KERNEL_CC := CC="$(abspath .)/prebuilts/clang/kernel/linux-x86/clang-r416183b/bin/clang" LD=ld.lld
+KERNEL_CC := CC=clang LD=ld.lld
+TARGET_KERNEL_ADDITIONAL_FLAGS += CROSS_COMPILE=aarch64-linux-gnu- CLANG_TRIPLE=aarch64-linux-gnu- KCFLAGS=--target=aarch64-linux-gnu KAFLAGS=--target=aarch64-linux-gnu
 
 
 TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6893
@@ -166,7 +167,7 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 include vendor/xiaomi/mt6893-common/BoardConfigVendor.mk
 
 # Lunaris Dolby Atmos
-include vendor/lunaris/dolby/BoardConfigDolby.mk
+# include vendor/lunaris/dolby/BoardConfigDolby.mk
 
 # Inherit Infinity vendor board config
 include vendor/infinity/config/BoardConfigLineage.mk
