@@ -1,1 +1,2 @@
-rw_dir_file(hal_light_default, sysfs_rgb_led)
+r_dir_file(hal_light_default, sysfs_rgb_led)
+allow hal_light_default sysfs_rgb_led:file rw_file_perms;
