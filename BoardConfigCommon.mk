@@ -79,7 +79,7 @@ TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_
 # register variables and "I" constraint values above 65535). An absolute path
 # leaves AOSP on clang-22; only the kernel picks this up.
 KERNEL_CC := CC=clang LD=ld.lld
-TARGET_KERNEL_ADDITIONAL_FLAGS += CROSS_COMPILE=aarch64-linux-gnu- CLANG_TRIPLE=aarch64-linux-gnu- KCFLAGS=--target=aarch64-linux-gnu KAFLAGS=--target=aarch64-linux-gnu
+TARGET_KERNEL_ADDITIONAL_FLAGS += CROSS_COMPILE=aarch64-linux-gnu- CLANG_TRIPLE=aarch64-linux-gnu- KCFLAGS="--target=aarch64-linux-gnu -march=armv8.2-a -mno-outline -mno-outline-atomics -mllvm -regalloc-enable-advisor=default" KAFLAGS=--target=aarch64-linux-gnu
 
 
 TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6893
