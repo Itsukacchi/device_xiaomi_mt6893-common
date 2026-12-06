@@ -390,13 +390,12 @@ $(call inherit-product, vendor/xiaomi/mt6893-common/mt6893-common-vendor.mk)
 
 # Lunaris Dolby Atmos (using stock MT6893 DMS@2.0 HAL)
 PRODUCT_SOONG_NAMESPACES += \
-    vendor/lunaris/dolby
+    vendor/moto/dolby
 
 PRODUCT_PACKAGES += \
     LunarisDolby
 
 PRODUCT_COPY_FILES += \
-    vendor/lunaris/dolby/LunarisDolby/privapp-permissions-dolby.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-dolby.xml
 
 # Mali r49p1 shims
 PRODUCT_PACKAGES += \

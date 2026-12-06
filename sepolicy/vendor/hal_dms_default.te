@@ -10,3 +10,8 @@ allow hal_dms_default hidl_base_hwservice:hwservice_manager add;
 type dms_vendor_data_file, file_type, data_file_type;
 allow hal_dms_default dms_vendor_data_file:dir create_dir_perms;
 allow hal_dms_default dms_vendor_data_file:file create_file_perms;
+
+allow priv_app hal_dms_hwservice:hwservice_manager find;
+allow priv_app hal_dms_default:binder { call transfer };
+allow hal_dms_default priv_app:binder { call transfer };
+allow priv_app hal_dms_default:fd use;
